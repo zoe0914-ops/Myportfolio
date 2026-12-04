@@ -347,6 +347,59 @@
     }
     .contact small { color: rgba(255, 255, 255, 0.8); }
 
+    /* ===== 問い合わせフォーム ===== */
+    .contact-form {
+      max-width: 560px;
+      margin: 32px auto 8px;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: grid;
+      gap: 6px;
+    }
+    .contact-form label { font-weight: 700; font-size: 0.95rem; margin-top: 10px; }
+    .contact-form .req {
+      font-size: 0.7rem;
+      background: var(--warm);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .contact-form textarea { resize: vertical; }
+    .contact .contact-form .btn {
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    .contact .contact-form .btn:disabled { opacity: 0.5; cursor: wait; }
+    .cf-status { margin: 8px 0 0; font-weight: 700; min-height: 1.5em; }
+    .cf-status.ok { color: var(--accent); }
+    .cf-status.ng { color: #b3412b; }
+
     footer {
       text-align: center;
       padding: 24px 0;
@@ -601,9 +654,23 @@
         <span class="section-label">CONTACT</span>
         <h2>動画のこと、気軽にご相談ください</h2>
         <p class="lead">まだ企画が決まっていなくても大丈夫です。<br>「SNSを始めたい」「お店の魅力を動画で伝えたい」といった段階から、一緒に考えます。</p>
+        <!-- 問い合わせフォーム（送信内容はSupabaseの contacts 表に保存されます） -->
+        <form id="contact-form" class="contact-form" novalidate>
+          <label for="cf-name">お名前 <span class="req">必須</span></label>
+          <input id="cf-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+
+          <label for="cf-email">メールアドレス <span class="req">必須</span></label>
+          <input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+
+          <label for="cf-message">ご相談内容 <span class="req">必須</span></label>
+          <textarea id="cf-message" name="message" rows="6" maxlength="2000" required placeholder="例：お店のInstagramリールを作りたい、まだ内容は決まっていない など"></textarea>
+
+          <button id="cf-submit" class="btn" type="submit">💬 送信する</button>
+          <p id="cf-status" class="cf-status" role="status" aria-live="polite"></p>
+        </form>
+
         <div class="contact-actions">
-          <a class="btn" href="mailto:sample@example.com">💬 メールで相談する</a>
-          <a class="btn btn-outline" href="https://www.instagram.com/zoeharu0914/" target="_blank" rel="noopener">Instagram｜@zoeharu0914</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/zoeharu0914/" target="_blank" rel="noopener">Instagramでも相談できます｜@zoeharu0914</a>
         </div>
         <small>お問い合わせ内容を確認後、通常2営業日以内にご連絡します。</small>
       </div>
@@ -614,6 +681,64 @@
   <footer>
     <div class="container">© 川副 はるな｜合同会社スカイハンド</div>
   </footer>
+
+  <!-- Supabase（データの保存先）とつなぐための部品を読み込む -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ===== Supabaseの接続情報 =====
+    // ここに入れてよいのは「Project URL」と「Publishable key」だけです。
+    // Secret key / service_role は絶対に書かないでください。
+    const SUPABASE_URL = "https://frjisrtdnehvjduphthl.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gW4H9P9Uwt-s5720CtJn-g_KrB0KxaP";
+
+    const form = document.getElementById("contact-form");
+    const button = document.getElementById("cf-submit");
+    const statusText = document.getElementById("cf-status");
+
+    function showStatus(message, ok) {
+      statusText.textContent = message;
+      statusText.className = "cf-status " + (ok ? "ok" : "ng");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault(); // ページが切り替わらないようにする
+
+      // 必須項目とメールの形をチェック
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if (!name || !email || !message) {
+        showStatus("すべての項目を入力してください", false);
+        return;
+      }
+
+      // 送信中はボタンを押せないようにする（二重送信の防止）
+      button.disabled = true;
+      button.textContent = "送信中…";
+      showStatus("", true);
+
+      try {
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        // 保存は insert だけ（この表は読み取り不可なので .select() は付けない）
+        const { error } = await client.from("contacts").insert({ name, email, message });
+        if (error) throw error;
+
+        showStatus("送信しました。ありがとうございます", true);
+        form.reset();
+      } catch (err) {
+        console.error(err); // F12で開ける画面に、エラーの詳しい内容が出ます
+        showStatus("送信できませんでした。時間をおいてもう一度お試しください", false);
+      } finally {
+        button.disabled = false;
+        button.textContent = "💬 送信する";
+      }
+    });
+  </script>
 
 </body>
 </html>
