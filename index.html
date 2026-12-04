@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>川副はるな｜店舗・中小企業のSNS動画制作</title>
+  <meta name="description" content="長崎を拠点に、店舗・中小企業のSNSショート動画やYouTube動画を、企画・台本・撮影・編集まで一貫して制作しています。">
+  <style>
+    /* ===== 色や文字の基本設定（ここを変えると全体の色が変わります） ===== */
+    :root {
+      --bg: #faf7f2;          /* 背景（あたたかい白） */
+      --surface: #ffffff;     /* カードの背景 */
+      --text: #2b2a28;        /* 文字の色 */
+      --muted: #6b665e;       /* 薄い文字の色 */
+      --accent: #2f6f62;      /* メインの色（落ち着いた緑） */
+      --accent-soft: #e6f0ec; /* メインの色の淡い版 */
+      --warm: #d9825b;        /* 差し色（あたたかいオレンジ） */
+      --line: #e8e2d8;        /* 線の色 */
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      word-break: auto-phrase; /* 日本語を言葉の切れ目で折り返す（対応ブラウザのみ） */
+    }
+
+    a { color: var(--accent); }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--line); }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--warm);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+
+    h3 { font-size: 1.1rem; margin: 0 0 8px; line-height: 1.5; }
+
+    p { margin: 0 0 16px; }
+
+    .lead { color: var(--muted); }
+
+    /* ===== ボタン ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    /* ===== ヘッダー（上のメニュー） ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-weight: 700; text-decoration: none; color: var(--text); }
+    nav { display: flex; gap: 20px; }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.9rem; }
+    nav a:hover { color: var(--accent); }
+
+    /* ===== 一番上（ヒーロー） ===== */
+    .hero { padding: 96px 0 80px; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 6vw, 3rem);
+      line-height: 1.4;
+      margin: 0 0 20px;
+    }
+    .hero h1 .em { color: var(--accent); }
+    .nowrap { white-space: nowrap; }
+    .hero .lead { font-size: 1.05rem; max-width: 36em; margin-bottom: 32px; }
+    .hero-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .avatar {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+    .hero-profile .name { font-size: 1.2rem; font-weight: 700; margin: 0; }
+    .hero-profile .role { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.6; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ===== お悩み ===== */
+    .worries {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 12px;
+    }
+    .worries li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px 14px 48px;
+      position: relative;
+    }
+    .worries li::before {
+      content: "✓";
+      position: absolute;
+      left: 18px;
+      top: 14px;
+      color: var(--warm);
+      font-weight: 700;
+    }
+
+    /* ===== カード（できること・料金など） ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    .sub-block { margin-top: 48px; }
+    .sub-block h3 { font-size: 1.25rem; margin-bottom: 12px; }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .check-list li {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ===== 料金プラン ===== */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan.featured { border: 2px solid var(--accent); }
+    .plan-badge {
+      align-self: flex-start;
+      background: var(--warm);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .plan-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 8px 0 4px;
+    }
+    .plan-price small { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+    .plan ul { padding-left: 1.2em; margin: 16px 0; }
+    .plan li { margin-bottom: 4px; }
+    .plan .note { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
+
+    .notes {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .notes p { margin: 0 0 4px; }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    /* ===== プロフィール ===== */
+    .profile-head { margin-bottom: 24px; }
+    .roles {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .highlight {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .highlight strong { display: block; color: var(--accent); }
+    .highlight span { font-size: 0.9rem; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .links a {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* ===== ご依頼の流れ ===== */
+    .flow {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      counter-reset: step;
+    }
+    .flow li {
+      counter-increment: step;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .flow li::before {
+      content: "STEP " counter(step);
+      display: block;
+      font-size: 0.75rem;
+      color: var(--warm);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    /* ===== 制作事例（準備中） ===== */
+    .coming {
+      text-align: center;
+      background: var(--surface);
+      border: 2px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+    .coming .icon { font-size: 2.2rem; }
+
+    /* ===== お問い合わせ ===== */
+    .contact {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+    }
+    .contact .section-label { color: #ffd9c4; }
+    .contact .lead { color: rgba(255, 255, 255, 0.85); }
+    .contact .btn { background: #fff; color: var(--accent); }
+    .contact .btn-outline { background: transparent; color: #fff; border-color: #fff; }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 28px 0 20px;
+    }
+    .contact small { color: rgba(255, 255, 255, 0.8); }
+
+    footer {
+      text-align: center;
+      padding: 24px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ===== スマホ向けの調整 ===== */
+    @media (max-width: 640px) {
+      nav { display: none; }
+      section { padding: 56px 0; }
+      .hero { padding: 56px 0 48px; }
+      .btn { width: 100%; text-align: center; }
+      .hero-actions, .contact-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー（上のメニュー） -->
+  <header>
+    <div class="container">
+      <a class="logo" href="#top">🎥 川副はるな</a>
+      <nav>
+        <a href="#service">できること</a>
+        <a href="#price">料金</a>
+        <a href="#profile">プロフィール</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. 一番上 -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-tag">店舗・中小企業のSNS動画制作｜長崎</span>
+        <h1>お店の魅力を、<br><span class="nowrap"><span class="em">伝わるショート動画</span>に。</span></h1>
+        <p class="lead">企画・台本・撮影・編集までまとめてお任せ。忙しい店舗・中小企業のSNS発信をサポートします。</p>
+        <div class="hero-profile">
+          <div class="avatar" aria-hidden="true">🎥</div>
+          <div>
+            <p class="name">川副 はるな</p>
+            <p class="role">動画クリエイター／合同会社スカイハンド 代表社員<br>動画編集CAMP長崎校 オーナー兼講師</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">動画制作について相談する</a>
+          <a class="btn btn-outline" href="#price">料金を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. お悩み -->
+    <section id="worries">
+      <div class="container">
+        <span class="section-label">PROBLEM</span>
+        <h2>SNS、何を投稿したらいいか<br>迷っていませんか？</h2>
+        <ul class="worries">
+          <li>発信したいけれど、何を投稿すればよいか分からない</li>
+          <li>撮影や編集にかける時間がない</li>
+          <li>お店やサービスの魅力がうまく伝わらない</li>
+          <li>継続して発信したいのに、途中で止まってしまう</li>
+          <li>大がかりな撮影で営業を妨げたくない</li>
+        </ul>
+        <p>お客様のお仕事やサービスについて伺い、企画から一緒に考えます。<br>まだ具体的な内容が決まっていなくても、お気軽にご相談ください。</p>
+      </div>
+    </section>
+
+    <!-- 3. できること -->
+    <section id="service">
+      <div class="container">
+        <span class="section-label">SERVICE</span>
+        <h2>できること</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="icon">📱</div>
+            <h3>SNSショート動画</h3>
+            <p>Instagramリール・TikTok・YouTubeショート・Googleマップ・広告用など、媒体や目的に合わせた縦型ショート動画を企画から制作します。1本の動画を複数の媒体で活用できるため、費用を抑えながら効率よく発信できます。</p>
+          </div>
+          <div class="card">
+            <div class="icon">💡</div>
+            <h3>企画・台本</h3>
+            <p>目的や届けたい相手を整理し、伝わりやすい構成をご提案します。</p>
+          </div>
+          <div class="card">
+            <div class="icon">🎬</div>
+            <h3>撮影</h3>
+            <p>店舗やオフィスの営業を妨げにくい、小型機材で撮影します。</p>
+          </div>
+          <div class="card">
+            <div class="icon">✂️</div>
+            <h3>編集</h3>
+            <p>テロップ・BGMを加え、SNSで見やすい動画に仕上げます。</p>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <h3>▶️ YouTube動画制作・編集</h3>
+          <p>ショート動画だけでなく、YouTubeの長尺動画にも対応しています。</p>
+          <ul class="check-list">
+            <li>企画・構成からのご提案</li>
+            <li>撮影</li>
+            <li>カット・テロップ・BGMなどの編集</li>
+            <li>企画・撮影・編集までの一貫対応</li>
+            <li>撮影済み素材の編集のみ</li>
+          </ul>
+          <p>「YouTubeを始めたいけれど、何から準備すればよいか分からない」という段階からご相談いただけます。集客・採用・認知向上など、目的に合わせて一緒に内容を考えます。</p>
+          <p>撮影はできるけれど、編集まで手が回らない方にもおすすめです。編集を任せることで、本業や撮影、発信内容を考えることに集中でき、無理なく継続的な投稿を目指せます。</p>
+        </div>
+
+        <div class="box">
+          <h3>🧩 編集のみのご依頼も承ります</h3>
+          <p style="margin:0">お客様が撮影した動画素材をお送りいただき、編集のみを担当することも可能です。SNSショート動画、YouTube動画など、用途やご希望に合わせてお見積もりします。オンラインで完結するため、全国からご依頼いただけます。</p>
+        </div>
+
+        <div class="box">
+          <h3>📷 現場を止めない、コンパクトな撮影</h3>
+          <p>スマートフォンや小型カメラ、コンパクトなマイクなどを使用し、店舗やオフィスの業務を妨げにくい撮影を行います。大がかりな準備を必要としないため、普段の雰囲気や自然な表情を残しながら、スピーディーに撮影できます。</p>
+          <p class="notes" style="margin:0">※SNSに適した小型機材での撮影です。業務用カメラや大規模な照明・音響、複数カメラなどが必要な場合は、別途お見積もりします。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 料金プラン -->
+    <section id="price">
+      <div class="container">
+        <span class="section-label">PRICE</span>
+        <h2>料金プラン</h2>
+        <div class="plans">
+          <div class="plan">
+            <span class="plan-badge">期間限定</span>
+            <h3>YouTube編集お試しプラン</h3>
+            <p class="plan-price">1本 10,000円〜<br><small>（税込 11,000円〜）</small></p>
+            <ul>
+              <li>完成尺10分以内</li>
+              <li>素材60分以内</li>
+              <li>カット編集</li>
+              <li>要点テロップ</li>
+              <li>BGM</li>
+              <li>修正1回まで</li>
+              <li>納期7営業日程度</li>
+            </ul>
+            <p>まずは1本からお気軽にご依頼いただけます。</p>
+            <p class="note">※撮影済みの動画素材を使用する編集プランです。</p>
+            <p class="note">※フルテロップ、効果音、サムネイル制作、素材が60分を超える場合などは別途お見積もりします。</p>
+            <p class="note">※企画・撮影からのご依頼も個別にお見積もりします。</p>
+          </div>
+          <div class="plan featured">
+            <span class="plan-badge" style="background:var(--accent)">月額プラン</span>
+            <h3>SNSショート動画プラン</h3>
+            <p class="plan-price">月額 55,000円<br><small>（税込）</small></p>
+            <p style="margin:0">Instagramリールなどの縦型ショート動画を<strong>月4本</strong>制作。完成した動画は複数の媒体へ展開できるため、1本を無駄なく幅広く活用できます。</p>
+            <ul>
+              <li>企画・構成</li>
+              <li>月1回・2時間程度の撮影</li>
+              <li>編集</li>
+              <li>テロップ・BGM</li>
+              <li>1本60秒以内</li>
+              <li>修正 各1回まで</li>
+            </ul>
+            <p>「何を発信したらいいか分からない」という方にもおすすめです。お仕事やサービスの魅力を伺い、無理なく継続できる動画発信をサポートします。</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>🎞️ 1本からの単発制作も承ります</h3>
+          <p style="margin:0">月4本までは必要ない方や、まずは一度試してみたい方もお気軽にご相談ください。SNSショート動画、店舗・サービス紹介、イベント、インタビューなど、目的や内容に合わせて個別にお見積もりします。</p>
+        </div>
+
+        <div class="notes">
+          <p>※長崎県外の撮影は、交通費・出張費を別途頂戴します。</p>
+          <p>※会場費、出演者費、特別な機材・素材などが必要な場合は、別途お見積もりします。</p>
+          <p>※内容や制作条件により料金が変わる場合があります。</p>
+        </div>
+
+        <div class="box">
+          <h3>🗾 全国からご相談いただけます</h3>
+          <p style="margin:0">長崎を拠点に、全国での撮影に対応しています。撮影場所や内容に合わせて柔軟にご提案しますので、遠方の方もまずはお気軽にご相談ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. プロフィール -->
+    <section id="profile">
+      <div class="container">
+        <span class="section-label">PROFILE</span>
+        <h2>プロフィール</h2>
+        <div class="profile-head">
+          <h3 style="font-size:1.4rem;margin:0">川副 はるな</h3>
+          <ul class="roles">
+            <li>動画クリエイター</li>
+            <li>合同会社スカイハンド 代表社員</li>
+            <li>動画編集CAMP長崎校 オーナー兼講師</li>
+            <li>まごころスリランカ旅行社 マーケティングディレクター</li>
+          </ul>
+        </div>
+
+        <p>長崎を拠点に、企画・台本・撮影・編集まで一貫した動画制作を行っています。</p>
+        <p>大切にしているのは、お客様の想いやサービスの魅力を丁寧に伺い、見る人に伝わる形へ整えること。具体的な企画が決まっていなくても、一緒に考えるところからお手伝いします。</p>
+        <p>以前はハウステンボス内で飲食店を運営していました。その経験から、店舗やサービスを運営する方の悩み、日々の忙しさ、発信を続ける難しさにも寄り添えることが私の強みです。</p>
+        <p>現在は合同会社スカイハンドの代表を務め、動画編集CAMP長崎校のオーナー兼講師として、クリエイター育成にも携わっています。</p>
+        <p>また、4歳から空手道に打ち込み、全日本空手道連盟公認五段を取得。日本代表経験に加え、海外での空手道指導経験もあります。空手道を通して培った継続力、礼儀、相手と真摯に向き合う姿勢は、現在の仕事にもつながっています。一つひとつのご依頼に誠実に向き合い、最後まで丁寧に制作することを大切にしています。</p>
+
+        <div class="highlights">
+          <div class="highlight"><strong>🍽️ 店舗運営の経験</strong><span>ハウステンボス内で飲食店を運営</span></div>
+          <div class="highlight"><strong>🎓 クリエイター育成</strong><span>動画編集CAMP長崎校 オーナー兼講師</span></div>
+          <div class="highlight"><strong>🥋 空手道 五段</strong><span>全日本空手道連盟公認／日本代表経験</span></div>
+        </div>
+
+        <p style="margin-bottom:4px;font-weight:700">🔗 関連リンク</p>
+        <div class="links">
+          <a href="https://camp-skill.com/movie-nagasaki/" target="_blank" rel="noopener">動画編集CAMP長崎校 ↗</a>
+          <a href="https://srilanka-travels.net/" target="_blank" rel="noopener">まごころスリランカ旅行社 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ご依頼の流れ -->
+    <section id="flow">
+      <div class="container">
+        <span class="section-label">FLOW</span>
+        <h2>ご依頼の流れ</h2>
+        <ol class="flow">
+          <li>お問い合わせ</li>
+          <li>ヒアリング・内容のご提案</li>
+          <li>企画・台本作成</li>
+          <li>撮影</li>
+          <li>編集・ご確認</li>
+          <li>納品</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 制作事例 -->
+    <section id="works">
+      <div class="container">
+        <span class="section-label">WORKS</span>
+        <h2>制作事例</h2>
+        <div class="coming">
+          <div class="icon">🎬</div>
+          <p style="font-weight:700;color:var(--text)">制作事例は現在準備中です</p>
+          <p style="margin:0">公開可能な動画を整理し、順次掲載していく予定です。今しばらくお待ちください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. お問い合わせ（パート2でフォームに置き換えます） -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <span class="section-label">CONTACT</span>
+        <h2>動画のこと、気軽にご相談ください</h2>
+        <p class="lead">まだ企画が決まっていなくても大丈夫です。<br>「SNSを始めたい」「お店の魅力を動画で伝えたい」といった段階から、一緒に考えます。</p>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:sample@example.com">💬 メールで相談する</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/zoeharu0914/" target="_blank" rel="noopener">Instagram｜@zoeharu0914</a>
+        </div>
+        <small>お問い合わせ内容を確認後、通常2営業日以内にご連絡します。</small>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">© 川副 はるな｜合同会社スカイハンド</div>
+  </footer>
+
+</body>
+</html>
