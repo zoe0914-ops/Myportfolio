@@ -549,7 +549,7 @@
     :root { --obi: #2b2226; --brush: "Yuji Syuku", serif; }
 
     /* 黒帯（区切り） */
-    .obi { position: relative; height: 56px; margin-bottom: 24px; }
+    .obi { position: relative; height: 100px; margin-bottom: 16px; }
     .obi::before {
       content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 12px;
       background: var(--obi); border-radius: 3px;
@@ -559,12 +559,12 @@
       background: var(--obi); border-radius: 7px; box-shadow: 0 0 0 3px var(--bg);
     }
     .obi .knot::before, .obi .knot::after {
-      content: ""; position: absolute; top: 20px; width: 11px; height: 30px;
+      content: ""; position: absolute; top: 20px; width: 12px; height: 66px;
       background: var(--obi);
       border-radius: 2px;
     }
-    .obi .knot::before { left: 1px; transform: rotate(22deg); }
-    .obi .knot::after { right: 1px; transform: rotate(-22deg); }
+    .obi .knot::before { left: 2px; transform-origin: top center; transform: rotate(14deg); }
+    .obi .knot::after { right: 2px; transform-origin: top center; transform: rotate(-14deg); }
 
 
     /* プロフィールの黒帯ライン */
