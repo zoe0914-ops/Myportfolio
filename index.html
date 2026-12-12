@@ -7,7 +7,7 @@
   <meta name="description" content="長崎を拠点に、店舗・中小企業のSNSショート動画やYouTube動画を、企画・台本・撮影・編集まで一貫して制作しています。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
   <style>
     /* ===== 色や文字の基本設定（ここを変えると全体の色が変わります） ===== */
     :root {
@@ -545,6 +545,51 @@
       .flow { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* ===== 空手のモチーフ ===== */
+    :root { --obi: #2b2226; --brush: "Yuji Syuku", serif; }
+
+    /* 黒帯（区切り） */
+    .obi { position: relative; height: 56px; margin-bottom: 24px; }
+    .obi::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 12px;
+      background: var(--obi); border-radius: 3px;
+    }
+    .obi .knot {
+      position: absolute; left: 50%; top: 10px; width: 30px; height: 28px; margin-left: -15px;
+      background: var(--obi); border-radius: 7px; box-shadow: 0 0 0 3px var(--bg);
+    }
+    .obi .knot::before, .obi .knot::after {
+      content: ""; position: absolute; top: 20px; width: 11px; height: 30px;
+      background: var(--obi);
+      border-radius: 2px;
+    }
+    .obi .knot::before { left: 1px; transform: rotate(22deg); }
+    .obi .knot::after { right: 1px; transform: rotate(-22deg); }
+
+
+    /* プロフィールの黒帯ライン */
+    .credit { overflow: hidden; }
+    .credit .belt {
+      margin: -28px -24px 22px; height: 14px; background: var(--obi); position: relative;
+    }
+
+    /* 筆文字の「礼」（背景の飾り） */
+    #profile { overflow: hidden; }
+    #profile .container { position: relative; z-index: 1; }
+    #profile::after {
+      content: "礼";
+      position: absolute; right: 3%; top: 60px;
+      font-family: var(--brush); font-size: 20rem; line-height: 1;
+      color: rgba(232, 106, 146, 0.08);
+      pointer-events: none; z-index: 0;
+    }
+    .brush { font-family: var(--brush); font-weight: 400; }
+    .osu { display: block; font-family: var(--brush); font-size: 1.8rem; color: var(--rec); line-height: 1.4; margin-bottom: 4px; }
+
+    @media (max-width: 640px) {
+      #profile::after { font-size: 11rem; top: 30px; }
+    }
+
     /* 動きが苦手な人の設定では、アニメーションを止める */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -742,10 +787,12 @@
     <!-- 5. プロフィール -->
     <section id="profile">
       <div class="container">
+        <div class="obi" aria-hidden="true"><span class="knot"></span></div>
         <span class="label">PROFILE</span>
         <h2>プロフィール</h2>
         <div class="profile-grid">
           <aside class="credit">
+            <div class="belt" aria-hidden="true"></div>
             <p class="big">川副 はるな</p>
             <p class="kana">HARUNA KAWAZOE</p>
             <dl>
@@ -757,6 +804,8 @@
               <dd>動画編集CAMP長崎校 オーナー兼講師</dd>
               <dt>MARKETING</dt>
               <dd>まごころスリランカ旅行社 マーケティングディレクター</dd>
+              <dt>KARATE</dt>
+              <dd>全日本空手道連盟公認 五段／日本代表経験</dd>
             </dl>
           </aside>
           <div>
@@ -850,6 +899,7 @@
 
   <footer>
     <div class="container">
+      <span class="osu">押忍</span>
       <span class="en">THANK YOU FOR WATCHING</span>
       © 川副 はるな｜合同会社スカイハンド
     </div>
